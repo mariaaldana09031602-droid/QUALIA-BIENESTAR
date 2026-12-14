@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#123b35"><title>QUALIA | Bienestar en movimiento</title>
+<style>
+:root{--green:#123b35;--mint:#dff3e9;--lime:#c9ef82;--ink:#19332e;--muted:#60736d;--paper:#f7faf7}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif;background:var(--paper);color:var(--ink)}
+header{padding:22px 7%;display:flex;align-items:center;justify-content:space-between;background:white;border-bottom:1px solid #e6eee8}
+.logo{font-size:1.45rem;font-weight:850;letter-spacing:.12em;color:var(--green)}.logo span{color:#7aab55}
+nav a{color:var(--ink);text-decoration:none;margin-left:24px;font-weight:650;font-size:.95rem}
+.hero{padding:82px 7% 76px;background:linear-gradient(120deg,#123b35,#205b4b);color:white;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;width:390px;height:390px;border:1px solid #ffffff25;border-radius:50%;right:5%;top:-150px;box-shadow:0 0 0 45px #ffffff08,0 0 0 90px #ffffff06}
+.kicker{text-transform:uppercase;letter-spacing:.18em;color:var(--lime);font-size:.78rem;font-weight:800}
+h1{font-size:clamp(2.6rem,6vw,5.1rem);line-height:1.02;max-width:750px;margin:18px 0}
+.hero p{font-size:1.15rem;line-height:1.7;color:#e0eee8;max-width:610px}
+.actions{display:flex;gap:14px;flex-wrap:wrap;margin-top:30px}
+.btn{border:0;border-radius:999px;padding:14px 22px;font-weight:800;cursor:pointer;text-decoration:none;display:inline-block}
+.primary{background:var(--lime);color:#17392e}.secondary{border:1px solid #ffffff80;color:white;background:transparent}
+main{padding:60px 7%;max-width:1250px;margin:auto}.intro{max-width:700px;margin-bottom:30px}h2{font-size:2rem;margin:0 0 12px}.muted{color:var(--muted);line-height:1.65}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;margin:30px 0 55px}
+.card{background:white;padding:25px;border-radius:20px;border:1px solid #e5eee7;box-shadow:0 8px 28px #153d3010}.symbol{font-size:1.7rem}.card h3{margin:12px 0 7px}
+.panel{background:white;border:1px solid #e2ebe4;border-radius:22px;padding:clamp(22px,4vw,38px);max-width:760px}
+form{display:grid;grid-template-columns:1fr 1fr;gap:16px}label{font-size:.9rem;font-weight:700;display:block}input,select{margin-top:7px;width:100%;padding:13px;border:1px solid #cddbd1;border-radius:10px;font:inherit;background:#fff}input:focus,select:focus{outline:2px solid #9dcf9c;border-color:transparent}.full{grid-column:1/-1}.note{background:#f0f6ef;border-radius:12px;padding:13px;color:#52665a;font-size:.86rem;line-height:1.5}
+.status{margin-top:15px;font-weight:700}footer{background:#102f2a;color:#d9e8df;padding:28px 7%;font-size:.9rem}
+@media(max-width:650px){header{padding:18px 5%}nav a{margin-left:12px;font-size:.82rem}.hero{padding:65px 6%}main{padding:45px 6%}form{grid-template-columns:1fr}.full{grid-column:auto}}
+</style>
+</head>
+<body>
+<header><div class="logo">QUAL<span>IA</span></div><nav><a href="#bienestar">Bienestar</a><a href="#registro">Registro</a></nav></header>
+<section class="hero"><div class="kicker">Bienestar en movimiento</div><h1>Un espacio para crecer, cuidarnos y conectar.</h1><p>QUALIA impulsa el bienestar de nuestra comunidad de trabajo con iniciativas, recursos y experiencias que ponen a las personas en el centro.</p><div class="actions"><a class="btn primary" href="#registro">Quiero registrarme</a><a class="btn secondary" href="#bienestar">Conocer QUALIA</a></div></section>
+<main>
+<section id="bienestar"><div class="intro"><div class="kicker" style="color:#648e4e">Nuestra comunidad</div><h2>El bienestar se construye entre todos.</h2><p class="muted">Un lugar para encontrar información y participar en las actividades de bienestar de QUALIA.</p></div>
+<div class="cards"><article class="card"><div class="symbol">🌱</div><h3>Bienestar integral</h3><p class="muted">Promovemos hábitos saludables y equilibrio en la vida diaria.</p></article><article class="card"><div class="symbol">🤝</div><h3>Conexión</h3><p class="muted">Fortalecemos los vínculos y el sentido de comunidad.</p></article><article class="card"><div class="symbol">✨</div><h3>Desarrollo</h3><p class="muted">Creamos oportunidades para aprender, participar y crecer.</p></article></div></section>
+<section id="registro"><div class="panel"><div class="kicker" style="color:#648e4e">Acceso a la comunidad</div><h2>Registro de trabajadores</h2><p class="muted">Completa tus datos para solicitar tu acceso a QUALIA.</p>
+<form id="register"><div><label for="name">Nombre completo</label><input id="name" name="name" autocomplete="name" required></div><div><label for="email">Correo institucional</label><input id="email" name="email" type="email" autocomplete="email" required></div><div><label for="area">Área o dependencia</label><input id="area" name="area" required></div><div><label for="role">Cargo</label><input id="role" name="role" required></div><div class="full"><button class="btn primary" type="submit">Enviar solicitud de registro</button></div></form><p class="note">Aviso: este sitio es la primera versión visual. El formulario aún no transmite ni almacena solicitudes y no crea cuentas reales. Para activar el registro automático, el inicio de sesión y el panel de administración se debe conectar un servicio seguro de autenticación y base de datos.</p><div id="status" class="status" role="status"></div></div></section>
+</main><footer>© QUALIA · Bienestar en movimiento</footer>
+<script>document.getElementById('register').addEventListener('submit',e=>{e.preventDefault();document.getElementById('status').textContent='La interfaz está lista, pero el registro estará disponible cuando se conecte el servicio seguro de cuentas.';});</script>
+</body></html>

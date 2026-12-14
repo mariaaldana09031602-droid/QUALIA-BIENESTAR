@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#123b35"><title>QUALIA | Bienestar en movimiento</title>
+<style>
+:root{--green:#123b35;--mint:#dff3e9;--lime:#c9ef82;--ink:#19332e;--muted:#60736d;--paper:#f7faf7}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,sans-serif;background:var(--paper);color:var(--ink)}
+header{padding:20px 7%;display:flex;justify-content:space-between;align-items:center;background:#fff;border-bottom:1px solid #e6eee8}.logo{font-size:1.45rem;font-weight:850;letter-spacing:.12em;color:var(--green)}.logo span{color:#7aab55}
+nav a{color:var(--ink);text-decoration:none;margin-left:20px;font-weight:650}.hero{padding:76px 7%;background:linear-gradient(120deg,#123b35,#205b4b);color:white}
+.kicker{text-transform:uppercase;letter-spacing:.16em;color:#c9ef82;font-size:.78rem;font-weight:800}h1{font-size:clamp(2.5rem,6vw,4.8rem);line-height:1.03;max-width:780px;margin:18px 0}.hero p{max-width:650px;line-height:1.7;color:#e0eee8;font-size:1.1rem}
+main{padding:52px 7%;max-width:1200px;margin:auto}h2{font-size:2rem;margin:10px 0}.muted{color:var(--muted);line-height:1.65}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin:25px 0 48px}.card,.panel{background:white;border:1px solid #e3ece5;border-radius:20px;padding:24px}.card h3{margin:10px 0}.symbol{font-size:1.7rem}
+.panel{max-width:850px;margin:20px 0 34px}form{display:grid;grid-template-columns:1fr 1fr;gap:14px}label{font-weight:700;font-size:.9rem}input{display:block;width:100%;margin-top:7px;padding:13px;border:1px solid #cddbd1;border-radius:10px;font:inherit}input:focus{outline:2px solid #9dcf9c}.full{grid-column:1/-1}
+button{border:0;border-radius:999px;padding:13px 21px;font-weight:800;cursor:pointer;background:var(--lime);color:#17392e}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}.tab{background:#edf4ee;margin:0 8px 12px 0}.tab[aria-pressed=true]{background:var(--green);color:white}.hidden{display:none!important}.notice{padding:12px;background:#f0f6ef;border-radius:10px;font-size:.9rem;color:#52665a}.status{font-weight:650;margin-top:14px;white-space:pre-wrap}.danger{color:#a13b32}table{width:100%;border-collapse:collapse}td,th{text-align:left;padding:10px;border-bottom:1px solid #e5eee7}
+footer{background:#102f2a;color:#d9e8df;padding:26px 7%;font-size:.9rem}
+@media(max-width:650px){header{padding:16px 5%;align-items:flex-start;gap:12px;flex-direction:column}nav a{margin:0 14px 0 0}.hero{padding:58px 6%}main{padding:40px 6%}form{grid-template-columns:1fr}.full{grid-column:auto}}
+</style>
+</head>
+<body>
+<header><div class="logo">QUAL<span>IA</span></div><nav><a href="#bienestar">Bienestar</a><a href="#cuentas">Acceso</a></nav></header>
+<section class="hero"><div class="kicker">Bienestar en movimiento</div><h1>Un espacio para crecer, cuidarnos y conectar.</h1><p>QUALIA impulsa el bienestar de nuestra comunidad de trabajo con iniciativas, recursos y experiencias que ponen a las personas en el centro.</p><div class="actions"><button onclick="document.getElementById('cuentas').scrollIntoView({behavior:'smooth'})">Ingresar a QUALIA</button></div></section>
+<main>
+<section id="bienestar"><div class="kicker" style="color:#648e4e">Nuestra comunidad</div><h2>El bienestar se construye entre todos.</h2><p class="muted">Un lugar para encontrar información y participar en las actividades de bienestar de QUALIA.</p><div class="cards">
+<article class="card"><div class="symbol">🌱</div><h3>Bienestar integral</h3><p class="muted">Promovemos hábitos saludables y equilibrio en la vida diaria.</p></article>
+<article class="card"><div class="symbol">🤝</div><h3>Conexión</h3><p class="muted">Fortalecemos los vínculos y el sentido de comunidad.</p></article>
+<article class="card"><div class="symbol">✨</div><h3>Desarrollo</h3><p class="muted">Creamos oportunidades para aprender, participar y crecer.</p></article></div></section>
+<section id="cuentas"><div class="panel"><div class="kicker" style="color:#648e4e">Acceso a la comunidad</div><h2>Bienvenido a QUALIA</h2><p class="muted">Regístrate como trabajador o inicia sesión si ya tienes una cuenta.</p>
+<div><button class="tab" id="show-register" aria-pressed="true">Crear cuenta</button><button class="tab" id="show-login" aria-pressed="false">Iniciar sesión</button></div>
+<form id="register"><div><label>Nombre completo<input name="full_name" required autocomplete="name"></label></div><div><label>Correo electrónico<input name="email" type="email" required autocomplete="email"></label></div><div><label>Área o dependencia<input name="area" required></label></div><div><label>Cargo<input name="job_title" required></label></div><div class="full"><label>Contraseña<input name="password" type="password" minlength="8" required autocomplete="new-password"></label></div><div class="full"><button type="submit">Crear mi cuenta</button></div></form>
+<form id="login" class="hidden"><div class="full"><label>Correo electrónico<input name="email" type="email" required autocomplete="email"></label></div><div class="full"><label>Contraseña<input name="password" type="password" required autocomplete="current-password"></label></div><div class="full"><button type="submit">Ingresar</button></div></form>
+<div id="account" class="hidden"><h3 id="welcome"></h3><p id="roleline" class="muted"></p><div id="admin-area" class="hidden"><h3>Panel de administración</h3><p class="muted">Perfiles registrados en QUALIA.</p><button id="refresh-users">Actualizar lista</button><div id="users"></div></div><button id="logout" style="margin-top:18px">Cerrar sesión</button></div>
+<p id="status" class="status" role="status" aria-live="polite"></p><p class="notice">El registro y el inicio de sesión requieren que el esquema SQL de QUALIA esté instalado en Supabase. Si la confirmación de correo está activada, Supabase pedirá verificar el correo antes de permitir el acceso.</p></div></section>
+</main><footer>© QUALIA · Bienestar en movimiento</footer>
+<script type="module">
+import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+const SUPABASE_URL='https://vhqncgcbsbwahrplersm.supabase.co';
+const SUPABASE_PUBLISHABLE_KEY='sb_publishable_tWubkRX2bwXBfnU9UUTmiw_8q3zrM04';
+const supabase=createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
+const $=id=>document.getElementById(id), status=(msg,bad=false)=>{$('status').textContent=msg;$('status').className='status'+(bad?' danger':'')};
+function tab(which){const reg=which==='register';$('register').classList.toggle('hidden',!reg);$('login').classList.toggle('hidden',reg);$('show-register').setAttribute('aria-pressed',String(reg));$('show-login').setAttribute('aria-pressed',String(!reg));status('')}
+$('show-register').onclick=()=>tab('register');$('show-login').onclick=()=>tab('login');
+$('register').addEventListener('submit',async e=>{e.preventDefault();const d=Object.fromEntries(new FormData(e.currentTarget));status('Creando tu cuenta…');const {data,error}=await supabase.auth.signUp({email:d.email,password:d.password,options:{data:{full_name:d.full_name,area:d.area,job_title:d.job_title}}});if(error)return status(error.message,true);if(data.session){status('¡Cuenta creada! Ya puedes ingresar a QUALIA.');await loadAccount()}else status('Cuenta creada. Revisa tu correo para confirmar el registro y luego inicia sesión.')});
+$('login').addEventListener('submit',async e=>{e.preventDefault();const d=Object.fromEntries(new FormData(e.currentTarget));status('Iniciando sesión…');const {error}=await supabase.auth.signInWithPassword({email:d.email,password:d.password});if(error)return status(error.message,true);status('Sesión iniciada.');await loadAccount()});
+async function loadAccount(){const {data:{user}}=await supabase.auth.getUser();if(!user)return;const {data:profile,error}=await supabase.from('profiles').select('full_name,access_role').eq('id',user.id).single();if(error){status('Sesión iniciada, pero no se pudo cargar el perfil. Ejecuta el SQL de configuración en Supabase.',true);return}
+$('register').classList.add('hidden');$('login').classList.add('hidden');$('show-register').classList.add('hidden');$('show-login').classList.add('hidden');$('account').classList.remove('hidden');$('welcome').textContent='Hola, '+(profile.full_name||user.email);$('roleline').textContent=profile.access_role==='admin'?'Cuenta administradora':'Cuenta de trabajador';if(profile.access_role==='admin'){$('admin-area').classList.remove('hidden');await loadUsers()}}
+async function loadUsers(){const {data,error}=await supabase.from('profiles').select('full_name,area,job_title,created_at').order('created_at',{ascending:false});if(error){$('users').textContent=error.message;return}const table=document.createElement('table');table.innerHTML='<thead><tr><th>Nombre</th><th>Área</th><th>Cargo</th></tr></thead>';const body=document.createElement('tbody');for(const p of data||[]){const tr=document.createElement('tr');for(const v of [p.full_name,p.area,p.job_title]){const td=document.createElement('td');td.textContent=v||'—';tr.append(td)}body.append(tr)}table.append(body);$('users').replaceChildren(table)}
+$('refresh-users').onclick=loadUsers;$('logout').onclick=async()=>{await supabase.auth.signOut();location.reload()};
+const {data:{session}}=await supabase.auth.getSession();if(session)await loadAccount();
+</script></body></html>
